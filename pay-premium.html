@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humana</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="icon" type="images/jpg" href="images/logo1jpg.jpg">
+    <style>
+        /* Navbar Styling */
+        .navbar-custom {
+            background-color: #fff;
+            /* Humana Green */
+            width: 90%;
+            margin: auto;
+        }
+
+        .navbar-custom .navbar-brand,
+        .navbar-custom .nav-link,
+        .navbar-custom .navbar-text {
+            color: #2c7906;
+            font-weight: 500;
+
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #2c7906;
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* Dropdown Styling */
+        .dropdown-menu {
+            border-radius: 0.5rem;
+        }
+
+        /* Extra right buttons */
+        .nav-extra {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-extra a {
+            color: #2c7906;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-extra a:hover {
+            color: #2c7906;
+        }
+
+        /* Sign in button */
+        .signin-btn {
+            background-color: #4a9c36;
+            color: #fff !important;
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.3rem;
+            font-weight: 600;
+        }
+
+        .signin-btn:hover {
+            background-color: #3d812d;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            border-top: 3px solid #5C9A1B;
+        }
+
+        footer h6 {
+            margin-bottom: 1rem;
+            color: #2c7906;
+        }
+
+        .footer-links a {
+            display: block;
+            margin-bottom: 0.5rem;
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #5C9A1B;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .footer-bottom a {
+            text-decoration: none;
+            color: #555;
+            margin: 0 0.5rem;
+        }
+
+        .footer-bottom a:hover {
+            color: #5C9A1B;
+        }
+
+        /* Responsive Footer */
+        @media (max-width: 768px) {
+            .footer-links {
+                margin-bottom: 1.5rem;
+            }
+
+            .footer-bottom .d-flex {
+                flex-direction: column;
+            }
+        }
+
+        .option-card {
+            position: relative;
+            padding: 2rem;
+            min-height: 180px;
+            transition: all 0.3s ease-in-out;
+            border-radius: 6px;
+        }
+
+        .option-card.teal {
+            background-color: #00797b;
+            /* teal */
+            color: #fff;
+        }
+
+        .option-card.teal:hover {
+            box-shadow: 0px 8px 20px rgba(4, 68, 72, 0.3);
+            transform: translateY(-15px);
+        }
+
+        .option-card.white {
+            background: #fff;
+            border: 1px solid #ddd;
+        }
+
+        .option-card.white:hover {
+            box-shadow: 0px 10px 25px rgba(0, 169, 181, 0.3);
+            transform: translateY(-15px);
+        }
+
+        .arrow-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-top-left-radius: 6px;
+            background: #fff;
+            color: #00797b;
+        }
+
+        .option-card.white .arrow-btn {
+            background: #00797b;
+            color: #fff;
+        }
+
+        .arrow-btn svg {
+            transition: transform 0.3s ease;
+        }
+
+        .arrow-btn:hover svg {
+            transform: translateX(4px);
+        }
+        .dropdown-menu.mega-menu {
+      width: 100%;
+      left: 0;
+      right: 0;
+    }
+
+    .mega-menu h6 {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* Hover effect only on large screens */
+    @media (min-width: 992px) {
+      .navbar .dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+        /* removes gap */
+      }
+    }
+    .hover-card {
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+    }
+
+    .hover-card:hover {
+      background-color: #f5f9ff;
+      /* light blue shade */
+      border-color: #0A50A5;
+      transform: translateY(-5px);
+      /* box-shadow: 10px 10px 0px 0px rgb(142, 23, 142); */
+      box-shadow: 0px 8px 20px purple;
+      /* teal glow */
+    }
+
+    .search-box {
+      display: none;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .search-box.active {
+      display: inline-block;
+    }
+    </style>
+</head>
+
+<body>
+     <!-- navbar start -->
+
+  <div class="container-fluid">
+    <div class="row" style="background-color: #3bc51c;border-left:15px solid white;">
+      <div class="col-md-1 p-2 px-5 mt-2">
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 30" focusable="false"
+          style="width:50px;height:55px;display:block;fill:white;">
+          <path
+            d="M16.5.8v10.5H9.8c-1.3 0-2.4-1.1-2.4-2.4V.8c.1-.4-.3-.8-.7-.8H0v30h6.7c.4 0 .8-.4.8-.8V18.4h6.7c1.3 0 2.4 1.1 2.4 2.4v8.4c0 .4.4.8.8.8H24V0h-6.7c-.4 0-.8.4-.8.8z">
+          </path>
+        </svg>
+      </div>
+      <div class="col-md-10">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light mt-2 border-bottom py-3">
+          <div class="container-fluid">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 117 24" focusable="false"
+              style="max-width:15%;width:auto">
+              <path fill="#5C9A1B"
+                d="M32.7 5.7c-.4 0-.7.3-.7.7v13.7c-1 .2-2.1.4-3.2.4-2.4 0-3.2-.9-3.2-3.5V6.4c0-.4-.3-.7-.6-.7h-3.6V17c0 5.3 2.8 7 7.3 7 3.6 0 7.2-1 7.5-1.1V5.7h-3.5zm55.1 18.1c.3 0 .7-.3.7-.7V9.3c1-.2 2.1-.4 3.2-.4 2.4 0 3.2.9 3.2 3.5v10.7c0 .4.3.7.6.7h3.6V12.4c0-5.3-2.8-7-7.3-7-3.6 0-7.2 1-7.5 1.1v17.3h3.5zM73.4 5.4c-4.7 0-7.6 2.5-7.6 8v2.7c0 6 3.2 8 6.7 8 1.7 0 3.5-1.2 4-2v1.1c0 .3.2.6.6.6h3.6V6.4s-3.5-1-7.3-1zm3.1 14c-.8.7-1.4 1.1-3 1.1-2.4 0-3.4-1.5-3.4-4.5v-2.5C70 10 71.3 9 73.4 9c1.7 0 2.7.1 3 .2l.1 10.2zm33.2-14c-4.7 0-7.6 2.5-7.6 8v2.7c0 6 3.2 8 6.6 8 1.7 0 3.5-1.2 4-2v1.1c0 .3.3.6.6.6h3.6V6.4c.1 0-3.4-1-7.2-1zm3.1 14c-.8.7-1.4 1.1-3 1.1-2.4 0-3.4-1.5-3.4-4.5v-2.5c0-3.6 1.3-4.5 3.4-4.5 1.7 0 2.7.1 3 .2v10.2zM0 23.8h3.8c.3 0 .6-.3.6-.6v-10h7c1.2 0 2 .9 2 1.9v8.1c0 .3.3.6.6.6h3.8V0H14c-.3 0-.6.3-.6.6v9H6.2c-1 0-1.7-.8-1.7-1.7V.6C4.4.4 4.2 0 3.8 0H0v23.8zM56.3 5.4c-2 0-3.9.8-4.8 1.4-1.3-1-3.1-1.4-5.3-1.4-3.3 0-6.1 1-6.5 1.2v17.3h3.6c.4 0 .6-.3.6-.7V9.3c.9-.2 1.6-.3 2.2-.3 2.5 0 3.1 1 3.1 3.5v10.7c0 .3.2.7.6.7h3c.4 0 .6-.3.6-.7V9.8c.7-.5 1.6-.8 2.5-.8 1.9 0 2.7.9 2.7 3.2v11c0 .3.2.7.6.7h3.6V11.6c.1-4.6-2.8-6.2-6.5-6.2z">
+              </path>
+            </svg>
+
+            <div class="collapse navbar-collapse menubar" id="navbarNav">
+              <ul class="navbar-nav gap-1">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page" href="#"> <i
+                      class="ms-5 me-2 fs-5 bi bi-grid-3x3-gap-fill text-success"></i> More Humana</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#"><i class="bi bi-life-preserver ms-5 me-2 fs-5 text-success"></i>Help</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#"><i class="bi bi-globe ms-5 me-2 fs-5 text-success"></i>Español</a>
+                </li>
+
+
+              </ul>
+
+            </div>
+            <div class="d-flex align-items-center">
+              <!-- Search Icon -->
+              <button id="searchToggle" class="btn btn-outline-secondary me-2">
+                <i class="fas fa-search"></i>
+                Search
+              </button>
+
+              <!-- Search Input -->
+              <input type="text" id="searchBox" class="form-control search-box" placeholder="Type to search...">
+            </div>
+          </div>
+        </nav>
+
+
+      </div>
+      <div class="col-md-1 pt-4">
+        <a href="signin.html" class="text-dark fw-bold text-center"><i class="fa-solid fa-lock"></i>Sign In</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <nav class="navbar navbar-expand-lg navbar-light border-bottom">
+        <div class="container-fluid">
+
+          <!-- Toggler -->
+          <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target=".menubar">
+            <span></span>
+            <p class="bi bi-list py-2">Menu</p>
+          </button>
+
+          <!-- Links -->
+          <div class="collapse navbar-collapse menubar" id="megaMenuNavbar">
+            <!-- Left Side Menu -->
+            <ul class="navbar-nav mb-2 mb-lg-0 fs-6">
+              <!-- Insurance Plans -->
+              <li class="nav-item dropdown position-static">
+                <a class="nav-link dropdown-toggle fs-5 text-success" href="#" data-bs-toggle="dropdown"
+                  style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Insurance Plans</a>
+                <div class="dropdown-menu mega-menu p-4 shadow w-100">
+                  <div class="row">
+                    <div class="col-md-4 col-12 border-end">
+                      <h5 class="fw-bold plan-option fs-4 fw-bold"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;"
+                        data-target="medicare">Medicare</h5>
+                      <p class="text-muted small fs-5"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Coverage for
+                        those 65+ or eligible due to certain health conditions <i class="bi bi-chevron-right"></i></p>
+
+                      <h5 class="fw-bold plan-option fs-4 fw-bold"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;"
+                        data-target="individual">Individual & Family</h5>
+                      <p class="text-muted small fs-5"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Stand alone
+                        Plans for dental, vision and hearing care.<i class="bi bi-chevron-right"></i></p>
+
+                      <h5 class="fw-bold plan-option fs-4"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;"
+                        data-target="medicaid">Medicaid</h5>
+                      <p class="text-muted small fs-5"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Coverage for
+                        adults and children who qualify based on income.<i class="bi bi-chevron-right"></i></p>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div class="col-md-4 col-12" id="category2">
+                      <ul class="list-unstyled">
+
+                      </ul>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div class="col-md-4 col-12" id="category3">
+                      <ul class="list-unstyled">
+                        <!-- <li>Hover to see Category 3</li> -->
+                      </ul>
+                    </div>
+                  </div>
+
+                </div>
+              </li>
+
+              <!-- Learn About Medicare -->
+              <li class="nav-item dropdown position-static">
+                <a class="nav-link dropdown-toggle fs-5 text-success" href="#" data-bs-toggle="dropdown"
+                  style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Learn About
+                  Medicare</a>
+                <div class="dropdown-menu mega-menu p-4 shadow w-100">
+                  <div class="row">
+                    <div class="col-md-4 col-sm-12 border-end">
+                      <h5 class="fw-bold plan-option fs-4 fw-bold"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;"
+                        data-target="medicare">Medicare Basics</h5>
+                      <p class="text-muted small fs-5"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">New to Medicare?
+                        Here's a great place to get started.<i class="bi bi-chevron-right"></i></p>
+
+                      <h5 class="fw-bold plan-option fs-4"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;"
+                        data-target="individual">Types of Plans</h5>
+                      <p class="text-muted small fs-5"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Learn about
+                        Medicare Advantage, RX Medicare, Supplement plans <i class="bi bi-chevron-right"></i></p>
+
+                      <h5 class="fw-bold plan-option fs-4"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;"
+                        data-target="medicaid">Medicare Enrollment</h5>
+                      <p class="text-muted small fs-5"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Understand the
+                        rules for who can enroll and when.<i class="bi bi-chevron-right"></i></p>
+                    </div>
+
+                    <div class="col-md-8 col-12 d-flex">
+                      <!-- Left side list -->
+                       
+                      <ul class="list-unstyled flex-fill" id="insuranceCat2">
+                        <!-- <li><a class="dropdown-item" href="#">Hover options to see links</a></li> -->
+                      </ul>
+
+                      <!-- Right side content -->
+                      <div class="flex-fill" id="insuranceCat3">
+                        <!-- <img src="images/tablet-checklist.png" class="img-fluid mb-2"/> -->
+                        <!-- <h4 style="color:green;">Default heading here</h4> -->
+                        <!-- <p class="">Default description here</p> -->
+                        <!-- <button class="btn btn-success text-white">Default Button</button> -->
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </li>
+
+              <!-- Member Resources -->
+              <li class="nav-item dropdown position-static">
+                <a class="nav-link dropdown-toggle fs-5 text-success"
+                  style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;" href="#"
+                  data-bs-toggle="dropdown">Member Resources</a>
+                <div class="dropdown-menu mega-menu p-4 shadow w-100">
+                  <div class="row">
+                    <div class="col-md-4 col-12 border-end">
+                      <h5 class="fw-bold plan-option fs-4"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;"
+                        data-target="medicare">Use Your Plan</h5>
+                      <p class="text-muted small fs-5"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">View Your Plan
+                        details, see claims, pay your premium and more <i class="bi bi-chevron-right"></i></p>
+                      <h5 class="fw-bold plan-option fs-4"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;"
+                        data-target="individual">Manage Your Health</h5>
+                      <p class="text-muted small fs-5"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Find care near
+                        you and explore way to live your healthiest life.<i class="bi bi-chevron-right"></i></p>
+                      <h5 class="fw-bold plan-option fs-4"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;"
+                        data-target="medicaid">Pharmacy</h5>
+                      <p class="text-muted small fs-5"
+                        style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Fill a
+                        Prescription, find a pharmacy, check if you drugs are covered and more.<i
+                          class="bi bi-chevron-right"></i></p>
+                    </div>
+                    <div class="col-md-8 col-12" id="insuranceCat4">
+                      <ul class="list-unstyled">
+                        <li><a class="dropdown-item" href="#"></a></li>
+                        <li><a class="dropdown-item" href="#"></a></li>
+                      </ul>
+                    </div>
+                  </div>
+
+                </div>
+              </li>
+            </ul>
+
+          </div>
+          <!-- RIGHT CORNER FIXED Find Care -->
+          <div class="ms-auto">
+            <div class="text-center px-3" style="background-color: #b3f6a4;">
+             <a href="findcare.html" class="text-dark text-decoration-none"> <img src="images/icon5.png" alt="Find Care" style="height:50px;width:50px;">
+              <p class="mb-0 small fw-bold">Find Care</p></a>
+            </div>
+          </div>
+        </div>
+
+      </nav>
+
+    </div>
+
+  </div>
+
+
+
+    <div class="container py-5 px-5">
+        <p class="display-6 text-success mb-5" style="font-family: Cambria Math;">Pay your plan premium</p>
+        <h3 class="text-center text-success mb-5 fs-2" style="font-family: Cambria Math;">Choose the best payment option for you</h3>
+
+        <div class="row g-4">
+            <!-- Sign in to MyHumana -->
+            <div class="col-md-2"></div>
+            <div class="col-12 col-md-4">
+                <div class="option-card teal">
+                    <h5 style="font-family: Cambria Math;">Sign in to MyHumana</h5>
+                    <p style="padding:5px;font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Make a one-time premium payment or set up automatic payments. You can also
+                        manage payment information, change payment methods and see recent billing activity.</p>
+                    <div class="arrow-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Express Pay -->
+            <div class="col-12 col-md-4">
+                <div class="option-card teal">
+                    <h5 style="font-family: Cambria Math;">Express pay</h5>
+                    <p class="" style="padding:25px;font-family: Cambria Math;" >Make a one-time premium payment quickly and conveniently. No
+                        MyHumana account is required.</p>
+                    <div class="arrow-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="text-center text-success mt-5" style="font-family: Cambria Math;">Pay something else</h4>
+
+        <div class="row g-4 mt-2">
+            <!-- CenterWell Pharmacy -->
+            <div class="col-md-2"></div>
+            <div class="col-12 col-md-4">
+                <div class="option-card white py-3">
+                    <h5 style="font-family: Cambria Math;">CenterWell Pharmacy</h5>
+                    <p style="font-family: Cambria Math;">Pay for your CenterWell Pharmacy™ prescriptions online.</p>
+                    <div class="arrow-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employer Group -->
+            <div class="col-12 col-md-4">
+                <div class="option-card white">
+                    <h5 style="font-family: Cambria Math;">Employer group</h5>
+                    <p style="font-family: Cambria Math;">Pay your employer group premium.</p>
+                    <div class="arrow-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+              
+        </div>
+    </div>
+
+    <div class="container" style="background-color: #f5eeee;">
+        <div class="row">
+            <h2 class="text-center text-success py-3" style="font-family: Cambria Math;">Other ways to pay your plan premium</h2>
+        </div>
+
+        <div class="row px-5 py-2">
+            <div class="card mb-3 border-0 p-5">
+                <div class="row g-0">
+                    <div class="col-md-6 p-4 px-5 border-end">
+                        <h2 class="text-success" style="font-family: Cambria Math;">Medicare members</h2>
+                        <h5 class="fw-bold" style="font-family: Cambria Math;">Pay by mail</h5>
+                        <p style="font-family: Cambria Math;">Mail a check or money order along with the payment coupon to the billing address listed on
+                            your coupon, using the return envelopes provided. Be sure to write your billing ID, found on
+                            the coupon or billing-related letter from Humana, on your payment.</p>
+                        <h5 class="fw-bold" style="font-family: Cambria Math;">Pay by phone</h5>
+                        <p style="font-family: Cambria Math;">Call our Customer Care department at the number listed on the back of your Humana member ID
+                            card to make a payment or sign up for auto pay.</p>
+                    </div>
+                    <div class="col-md-6 p-4 px-5">
+                        <div class="card-body">
+                            <h2 class="card-title text-success" style="font-family: Cambria Math;">Individual and family members</h2>
+                            <h5 class="fw-bold" style="font-family: Cambria Math;">
+                                Pay by mail
+                            </h5>
+                            <p style="font-family: Cambria Math;">Mail a check or money order to the billing address on your invoice along with the payment
+                                coupon. Be sure to write your billing ID on your payment. Your billing ID can be found
+                                on your invoice.</p>
+                            <h5 class="fw-bold" style="font-family: Cambria Math;">Pay in person</h5>
+                            <p style="font-family: Cambria Math;">Some members have the option to pay their bill in person. If you see a barcode on your
+                                invoice with instructions to pay in person, take your paper invoice to any CVS or Dollar
+                                General store in your area. You can pay at the register with cash, credit card or debit
+                                card at no extra charge.</p>
+                            <h5 class="fw-bold" style="font-family: Cambria Math;">Pay by phone</h5>
+                            <p style="font-family: Cambria Math;">Call our Customer Care department at the number listed on the back of your Humana member
+                                ID card to make a payment or sign up for auto pay.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <section class="py-5 px-5 fs-5" style="background-color: #ecebeb;font-family: Cambria Math;">
+                <p>Humana Inc. and its subsidiaries comply with applicable Federal civil rights laws and do not
+                    discriminate or exclude people because of their race, color, religion, gender, gender identity, sex,
+                    sexual orientation, age, disability, national origin, military status, veteran status, genetic
+                    information, ancestry, ethnicity, marital status, language, health status, or need for health
+                    services. We also provide free language interpreter services. See our full</p>
+                </a>
+                <a href="" class="fw-bold" style="color: #4a226d;">accessibility rights information , non-discrimination
+                    disclosure , </a>and <a href="" class="fw-bold" style="color: #4a226d;">language options.</a>
+                </p>
+
+            </section>
+        </div>
+    </div>
+
+    <!-- Back to top button -->
+    <div class="container text-center text-white py-3" style="background-color: #58c614;">
+        <a href="#" class="text-dark fw-bold text-decoration-none" style="font-family: Cambria Math;">
+            ↑ Back to top
+        </a>
+    </div>
+
+
+
+
+    <!-- Footer Section -->
+
+    
+    <footer class="container-fluid">
+        <div class="container">
+            <div class="row text-center text-md-start align-items-start">
+
+                <!-- Logo -->
+                <div class="col-md-2 mb-4">
+                    <svg fill="#5C9A1B" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 30"
+                        style="width:150px;height:150px;display:block;margin:auto;">
+                        <path
+                            d="M16.5.8v10.5H9.8c-1.3 0-2.4-1.1-2.4-2.4V.8c.1-.4-.3-.8-.7-.8H0v30h6.7c.4 0 .8-.4.8-.8V18.4h6.7c1.3 0 2.4 1.1 2.4 2.4v8.4c0 .4.4.8.8.8H24V0h-6.7c-.4 0-.8.4-.8.8z">
+                        </path>
+                    </svg>
+                </div>
+
+                <!-- About Us -->
+                <div class="col-md-4 offset-md-1">
+                    <h6 class="fw-bold fs-4">About Us</h6>
+                    <div class="footer-links">
+                        <a href="#">About Humana</a>
+                        <a href="#">Contact Us</a>
+                        <a href="#">Humana’s Impact</a>
+                        <a href="#">Careers</a>
+                    </div>
+                </div>
+
+                <!-- Member Support -->
+                <div class="col-md-4 border-start border-3">
+                    <h6 class="fw-bold fs-4">Member Support</h6>
+                    <div class="footer-links">
+                        <a href="#">Humana Member Rights</a>
+                        <a href="#">Complaints & Appeals</a>
+                        <a href="#">Emergency Resources</a>
+                        <a href="#">Transparency in Coverage</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom mt-4">
+                <div class="d-flex flex-wrap justify-content-center mb-2">
+                    <a href="#">Legal</a>
+                    <a href="#">Privacy Practices</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Washington Consumer Health Privacy Policy</a>
+                    <a href="#">Your Privacy Choices</a>
+                    <a href="#">Site Map</a>
+                    <a href="#">Disclaimers & Licensure</a>
+                    <a href="#">Fraud, Waste & Abuse</a>
+                    <a href="#">Accessibility</a>
+                    <a href="#">System Requirements</a>
+                </div>
+                <p class="mb-0">Y0040_GNHKD67EN_M_2025</p>
+                <p class="mb-0">Last Updated: 06/13/2025</p>
+                <p class="mb-0">© Humana 2025</p>
+                <h4>Y0040_GNHKD67EN_M_2025
+
+                </h4>
+                <h4>Last Updated: 06/13/2025</h4>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="js/javascript.js"></script>
+  <script>
+    const searchToggle = document.getElementById("searchToggle");
+    const searchBox = document.getElementById("searchBox");
+
+    searchToggle.addEventListener("click", () => {
+      searchBox.classList.toggle("active");
+      if (searchBox.classList.contains("active")) {
+        searchBox.focus(); // automatically focus input
+      }
+    });
+  </script>
+
+  <script>
+    const data = {
+      medicare: {
+        cat2: [
+          "<p class='fs-5' style='font-family: Cambria;'>Shop Medicare</p>",
+           "<p class='fs-5' style='font-family: Cambria;'>Shop Medicare Advantage plans</p>",
+            "<p class='fs-5' style='font-family: Cambria;'>Shop Medicare drug (Part D) plans</p>", 
+            "<p class='fs-5' style='font-family: Cambria;'>Shop Medicare Supplement plans</p>",
+             "<p class='fs-5' style='font-family: Cambria;'>View all plans</p>", 
+             "<p class='fs-5' style='font-family: Cambria;'>Let us help you choose a plan</p>"
+            ],
+        // cat3: ["How much does it cost?", "What does it cover?", "More resources"]
+      },
+      individual: {
+        cat2: [
+          "<p class='fs-5' style='font-family: Cambria;'>Shop dental plans</p>",
+         "<p class='fs-5' style='font-family: Cambria;'>Shop vision plans</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>Shop dental, vision, hearing bundles</p>"],
+        // cat3: ["Compare Plans", "Find a Provider", "Member Benefits"]
+      },
+      medicaid: {
+        cat2: [
+          "<p class='fs-5' style='font-family: Cambria;'>Medicaid support</p>", 
+        "<p class='fs-5' style='font-family: Cambria;'>Enrollment and eligibility</p>",
+         "<p class='fs-5' style='font-family: Cambria;'>Understanding Medicaid and Medicare</p>"
+        ],
+        // cat3: ["State Programs", "Support Options", "Resources"]
+      }
+    };
+
+    document.querySelectorAll(".plan-option").forEach(option => {
+      option.addEventListener("mouseenter", function () {
+        let target = this.getAttribute("data-target");
+
+        // Update Category 2
+        let cat2 = document.querySelector("#category2 ul");
+        cat2.innerHTML = "";
+        data[target].cat2.forEach(item => {
+          cat2.innerHTML += `<li><a class="dropdown-item" href="#">${item}</a></li>`;
+        });
+
+        // // Update Category 3
+        // let cat3 = document.querySelector("#category3 ul");
+        // cat3.innerHTML = "";
+        // data[target].cat3.forEach(item => {
+        //   cat3.innerHTML += `<li><a class="dropdown-item" href="#">${item}</a></li>`;
+        // });
+      });
+    });
+  </script>
+
+
+  <script>
+    const insuranceData = {
+      medicare: {
+        cat2: [
+          "<p>What is Medicare?</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>Am I eligible for Medicare?</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>How to sign up for Medicare</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>How much does Medicare cost?</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>What does Medicare cover?</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>View more Medicare resources</p>"
+        ],
+        cat3: [
+          "<img src='images/tablet-checklist.png' class='img-fluid mb-2'/>",
+          "<h4 style='color:green;font-family: Cambria;'>Medicare Advantage vs. Original Medicare: Which option should I choose?</h4>",
+          "<p class='fs-5' style='font-family: Cambria;'>Explore the differences between Original Medicare and Medicare Advantage so you can choose the best Medicare plan for you.</p>",
+          "<button style='font-family: Cambria;' class='fs-5 btn btn-success text-white'>Learn about Original Medicare vs. Medicare Advantage</button>"
+        ]
+      },
+      individual: {
+        cat2: [
+          "<p class='fs-5' style='font-family: Cambria;'>What is Medicare Part C?</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>Compare Medicare Advantage plans</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>Original Medicare vs. Medicare Advantage</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>What is Medicare Part D?</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>What is Medicare Supplement?</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>View more Medicare plan resources</p>"
+        ],
+        cat3: [
+          "<img src='images/tablet-checklist.png' class='img-fluid mb-2'/>",
+          "<h4 style='color:green;font-family: Cambria;'>Compare Medicare Advantage plans</h4>",
+          "<p class='fs-5' style='font-family: Cambria;'>Decide which type of Medicare Advantage plan is right for you by comparing options side-by-side.</p>",
+          "<button class='fs-5 btn btn-success text-white' style='font-family: Cambria;'>Compare Medicare Advantage plans</button>"
+        ]
+      },
+      medicaid: {
+        cat2: [
+          "<p class='fs-5' style='font-family: Cambria;'>Understanding Medicare enrollment periods</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>Medicare open enrollment guide</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>How do I switch Medicare plans?</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>How do I enroll in a Medicare Part D plan?</p>",
+          "<p class='fs-5' style='font-family: Cambria;'>View more Medicare enrollment resources</p>"
+        ],
+        cat3: [
+          "<img src='images/tablet-checklist.png' class='img-fluid mb-2'/>",
+          "<h4 style='color:green;font-family: Cambria;'>Medicare’s Open Enrollment Period: What you need to know</h4>",
+          "<p class='fs-5' style='font-family: Cambria;'>From Oct. 15—Dec. 7 each year, people with Medicare can make changes to their coverage for the following year.</p>",
+          "<button class='btn btn-success text-white fs-5' style='font-family: Cambria;'>Learn more about Medicare's Open Enrollment Period</button>"
+        ]
+      }
+    };
+
+    document.querySelectorAll(".plan-option").forEach(option => {
+      option.addEventListener("mouseenter", function () {
+        let target = this.getAttribute("data-target");
+
+        // Cat2 update
+        let cat2 = document.querySelector("#insuranceCat2");
+        cat2.innerHTML = "";
+        insuranceData[target].cat2.forEach(item => {
+          cat2.innerHTML += `<li><a class="dropdown-item" href="#">${item}</a></li>`;
+        });
+
+        // Cat3 update
+        let cat3 = document.querySelector("#insuranceCat3");
+        cat3.innerHTML = insuranceData[target].cat3.join("");
+      });
+    });
+  </script>
+  <script>
+    const insurance = {
+      medicare: {
+        cat2: ["<p class='fs-5' style='font-family: Cambria;'>Manage CenterWell Pharmacy® prescriptions</p>", "<p class='fs-5' style='font-family: Cambria;'>Humana Medicare drug list</p>", "<p class='fs-5' style='font-family: Cambria;'>Find a pharmacy</p>", "<p class='fs-5' style='font-family: Cambria;'>Prescription savings and tools</p>"],
+        // cat3: ["<img src = 'images/tablet-checklist.png'/>", "<h4 style='color:green;'>Compare Medicare Advantage plans</h4>", "<p class=''>Decide which type of Medicare Advantage plan is right <br> for you by comparing options side-by-side.</p>","<button class='btn btn-success text-white'>Compare Medicare Advantage plans</button>"]
+      },
+      individual: {
+      cat2: ["<p class='fs-5' style='font-family: Cambria;'>Find care</p>", "<p class='fs-5' style='font-family: Cambria;'>Preventive care screenings</p>", "<p class='fs-5' style='font-family: Cambria;'>Health and wellness programs</p>", "<p class='fs-5' style='font-family: Cambria;'>Care in the home</p>", "<p class='fs-5' style='font-family: Cambria;'>Member programs and benefits</p>", "<p class='fs-5' style='font-family: Cambria;'>Member support</p>"],
+        // cat3: ["<img src = 'images/tablet-checklist.png'/>", "<h4 style='color:green;'>Compare Medicare Advantage plans</h4>", "<p class=''>Decide which type of Medicare Advantage plan is right <br> for you by comparing options side-by-side.</p>","<button class='btn btn-success text-white'>Compare Medicare Advantage plans</button>"]
+
+      },
+      medicaid: {
+        cat2: ["<p class='fs-5' style='font-family: Cambria;'>Manage CenterWell Pharmacy® prescriptions</p>", "<p class='fs-5' style='font-family: Cambria;'>Humana Medicare drug list</p>", "<p class='fs-5' style='font-family: Cambria;'>Find a pharmacy</p>", "<p class='fs-5' style='font-family: Cambria;'>Prescription savings and tools</p>"],
+        // cat3: ["State Programs", "Support Options", "Resources"]
+      }
+    };
+
+    document.querySelectorAll(".plan-option").forEach(option => {
+      option.addEventListener("mouseenter", function () {
+        let target = this.getAttribute("data-target");
+
+        // Update Category 2
+        let cat2 = document.querySelector("#insuranceCat4 ul");
+        cat2.innerHTML = "";
+        insurance[target].cat2.forEach(item => {
+          cat2.innerHTML += `<li><a class="dropdown-item" href="#">${item}</a></li>`;
+        });
+
+        // Update Category 3
+        let cat3 = document.querySelector("#insuranceCat5 ul");
+        cat3.innerHTML = "";
+        insurance[target].cat3.forEach(item => {
+          cat3.innerHTML += `<li><a class="dropdown-item" href="#">${item}</a></li>`;
+        });
+      });
+    });
+  </script>
+
+</body>
+
+</html>

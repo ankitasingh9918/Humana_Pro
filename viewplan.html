@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humana - Choose a Plan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Humana Green */
+        .humana-green {
+            color: #6cb33f;
+        }
+
+        .humana-btn {
+            background-color: #b3b3b3;
+            color: #fff;
+            border: none;
+            font-weight: 600;
+        }
+
+        .humana-btn:hover {
+            background-color: #6cb33f;
+            color: #fff;
+        }
+
+        .feedback-btn {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            background-color: #6cb33f;
+            color: #fff;
+            padding: 8px 12px;
+            font-weight: bold;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        /* Green top strip */
+        .top-strip {
+            background-color: #6cb33f;
+            height: 6px;
+            width: 100%;
+        }
+        .display-3{
+            background-color:#6cb33f;
+            /* padding:20px; */
+            height:100px;
+            width:100px;
+            text-align: center;
+            font-size: 80px;
+        }
+        .navbar-brand{
+            color: #6cb33f;
+            font-weight: bold;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            font-size:50px;
+        }
+          .footer-logo {
+      font-size: 150px;
+      float: inline-start;
+      font-weight: bold;
+      color: #66bb2b; /* Humana green */
+      
+    }
+    .footer-links a {
+      color: #333;
+      text-decoration: none;
+      margin: 0 8px;
+      font-size: 14px;
+      padding-top:70px;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+      color: #66bb2b;
+    }
+    .back-to-top {
+      background-color: #66bb2b;
+      color: #fff;
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .back-to-top:hover {
+      background-color: #57a623;
+    }
+    </style>
+</head>
+
+<body>
+
+    <!-- Green Top Strip -->
+    <div class="top-strip"></div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="logo">
+         
+                  <nav class="gap-3 navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <h1 class="fw-bold text-white display-3"
+      style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">H</h1>
+    <a class="navbar-brand" href="#">Humana</a>
+
+    <!-- Contact Us button for mobile -->
+    <button class="navbar-toggler btn btn-success text-dark fw-bold px-3 py-2 " 
+            type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      Contact Us
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page"
+            style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;" href="#">
+            <b>Call a licensed Humana sales agent:</b>
+            Call: <b>1-888-654-3924</b> | TTY: 711 | Monday – Friday, 8 a.m. – 8 p.m 
+            <br>
+            <b class="float-end text-success">Español</b>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Button -->
+    <div class="feedback-btn">Feedback</div>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <!-- Left Section -->
+            <div class="col-lg-7 col-md-12">
+                <h3 class="humana-green mb-4 fs-1" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Let us help you choose a plan</h3>
+                <p class="fs-5" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">
+                    In just a few simple steps, we can help you narrow down your choices
+                    based on what's most important to you. You may want to have a list of
+                    your doctors and current prescriptions handy before you get started.
+                </p>
+                <p class="fs-5" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">
+                    There are many reasons why you may be eligible to enroll in a Medicare
+                    plan right now. You may be eligible if you are turning 65, losing benefits
+                    at work, moving, or have both Medicare and Medicaid. There are other
+                    circumstances that may qualify you as well.
+                </p>
+                <p class="fs-5" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">
+                    Enter your ZIP code below to see the Humana plans available in your area.
+                </p>
+
+                <!-- Form -->
+                <form class="row g-2">
+                    <div class="col-auto">
+                        <label for="zipcode" class="form-label fs-5">ZIP code <span class="text-danger">*</span></label>
+                        <input type="text" id="zipcode" class="form-control" placeholder="Enter ZIP code">
+                    </div>
+                    <div class="col-auto d-flex align-items-end">
+                        <button type="submit" class="btn humana-btn px-4">Get Started</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Section -->
+            <div class="col-lg-5 col-md-12 text-center mt-4 mt-lg-0">
+                <img src="images/viewplan.svg" class="img-fluid" alt="Humana illustration">
+            </div>
+        </div>
+    </div>
+
+   <hr class="w-75 m-auto">
+
+    
+<section class="py-5 text-center">
+  <div class="container">
+    <!-- Heading -->
+    <h2 class="fw-bold text-success mb-3 fs-1" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">We're here to help</h2>
+    <p class="mb-5 fs-5" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">A licensed Humana agent can answer your questions about our plans and help you with enrollment.</p>
+
+    <!-- Row of cards -->
+    <div class="row g-4 justify-content-center">
+      
+      <!-- Card 1 -->
+      <div class="col-12 col-md-4">
+        <div class="p-4 h-100">
+          <img src="images/contact-mobile-support.svg" alt="Phone Icon" class="mb-3" width="150">
+          <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;" class="fs-5">Call a licensed Humana sales agent.</p>
+          <p class="fw-bold fs-5" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Call: <span class="text-dark">800-421-7858</span> <small>(TTY: 711)</small></p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-md-4">
+        <div class="p-4 h-100">
+          <img src="images/contact-live-chat.svg" alt="Chat Icon" class="mb-3" width="200">
+          <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;" class="fs-5">Chat with a live licensed Humana sales agent.</p>
+          <a href="#" class="fw-bold text-success text-decoration-underline fs-5" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Let's chat</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-md-4">
+        <div class="p-4 h-100">
+          <img src="images/contact-customer-service.svg" alt="Headset Icon" class="mb-3" width="150">
+          <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;" class="fs-5"><a href="#" class="fw-bold text-success text-decoration-underline">Fill out a contact form</a></p>
+          <p style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;" class="fs-5">A licensed Humana sales agent will call you soon.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Footer -->
+<footer class="py-4 bg-white border-top">
+  <div class="container text-center">
+    <!-- Logo -->
+    <div class="footer-logo mb-3">H</div>
+
+    <!-- Links -->
+    <div class="footer-links d-flex flex-wrap justify-content-center mb-3">
+      <a href="#">Legal</a>
+      <a href="#">Privacy Practices</a>
+      <a href="#">Your Privacy Choices</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Disclaimer & Licensure</a>
+      <a href="#">Fraud, Waste & Abuse</a>
+      <a href="#">Non-discrimination disclosure</a>
+      <a href="#">Site Map</a>
+      <a href="#">Accessibility</a>
+      <!-- <a href="#">Alternative Language Forms</a> -->
+       <!-- Copyright -->
+    <p class="text-muted small mb-0">© Humana 2025</p>
+    </div>
+
+   
+  </div>
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Humana Login</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #fff;
+    }
+
+    .top-links {
+      text-align: right;
+      /* padding: 10px 20px; */
+      font-size: 14px;
+    }
+
+    .top-links a {
+      color: #333;
+      margin-left: 15px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .top-links a:hover {
+      text-decoration: underline;
+    }
+
+    .login-header {
+      text-align: center;
+      padding: 20px 0 10px;
+      border-bottom: 1px solid #2a7d2e; /* Green underline */
+    }
+
+    .login-header span {
+      font-weight: bold;
+      color: #2a7d2e;
+    }
+
+    .login-box {
+      max-width: 850px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-section {
+      padding: 30px;
+    }
+
+    .btn-primary {
+      background-color: #4a154b;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #370d38;
+    }
+
+    .btn-outline-primary {
+      border-color: #4a154b;
+      color: #4a154b;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: #4a154b;
+      color: #fff;
+    }
+
+    .green-link {
+      color: #2a7d2e;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .green-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Floating chat button */
+    .chat-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2a7d2e;
+      color: #fff;
+      border-radius: 25px;
+      padding: 10px 20px;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .chat-btn:hover {
+      background: #226022;
+      color: #fff;
+    }
+
+    /* Vertical Feedback Button */
+    .feedback-btn {
+      position: fixed;
+      top: 40%;
+      right: 0;
+      background: #2a7d2e;
+      color: #fff;
+      padding: 8px 15px;
+      font-weight: 500;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      border-radius: 5px 0 0 5px;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .feedback-btn:hover {
+      background: #226022;
+      color: #fff;
+    }
+
+   
+
+
+    .feature-card {
+      border: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      padding: 40px;
+      transition: transform 0.2s;
+      text-align: center;
+      background: #fff;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    .feature-icon {
+      width: 100px;
+      height: 100px;
+      border: 3px solid #4CAF50;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      font-size: 45px;
+      color: #4CAF50;
+    }
+    .app-card {
+      border: none;
+      /* box-shadow: 0 2px 6px rgba(0,0,0,0.1); */
+      border-radius: 12px;
+      padding: 30px;
+      /* background: #fff; */
+    }
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+    }
+    footer {
+      background: #f8f9fa;
+      padding: 20px 0;
+      font-size: 14px;
+      color: #555;
+    }
+    footer a {
+      color: #007bff;
+      text-decoration: none;
+      margin-right: 15px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Links -->
+<div class="container-fluid px-5" style="border-top:10px solid #226022;">
+    
+  <div class="top-links">
+    <a href="" class="float-start fw-bold px-5" style="color: #226022;font-size:40px;">Humana</a>
+    <a href="#">Contact us</a>
+    <a href="#">Español</a>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="login-header">
+       <img src="images/my-humana-logo.svg" alt="">
+      <img src="images/centerwell-pharmacy-logo.svg" alt="">
+      <img src="images/go365-logo.svg" alt="" style="height:50px;width:100px;">
+       <p class="text-success small fw-semibold">1 secure sign-in for all your accounts</p>
+    </div>
+
+    <!-- Login Box -->
+    <div class="login-box row g-0">
+      <!-- Sign In Section -->
+      <div class="col-md-6 border-end form-section">
+        <h4 class="fw-bold mb-3">Sign in</h4>
+        <p class="small">Enter your username and password to access all of your accounts.</p>
+
+        <form>
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username" placeholder="Enter username">
+            <div class="text-end">
+              <a href="#" class="small green-link">Forgot username?</a>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="password" placeholder="Enter password">
+              <button class="btn btn-outline-secondary" type="button">Show</button>
+            </div>
+            <div class="text-end">
+              <a href="#" class="small green-link">Forgot password?</a>
+            </div>
+          </div>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="rememberMe">
+            <label class="form-check-label" for="rememberMe">Remember username</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Sign in</button>
+        </form>
+
+        <p class="small mt-3">Looking for <a href="#" class="green-link">HumanaOneMembers.com?</a></p>
+      </div>
+
+      <!-- Create Account Section -->
+      <div class="col-md-6 form-section" style="background-color:rgb(230, 219, 219);">
+        <h4 class="fw-bold mb-3">Don't have an account?</h4>
+        <p class="small">Activating your MyHumana account is easy. Just confirm a few details before getting started.</p>
+
+        <div class="mb-3">
+          <label for="userType" class="form-label">I'm a</label>
+          <select id="userType" class="form-select">
+            <option selected>Member</option>
+            <option>Provider</option>
+            <option>Employer</option>
+            <option>Agent</option>
+          </select>
+        </div>
+
+        <button class="btn btn-outline-primary w-50">Create account</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  
+<div class="container my-5">
+
+  <!-- First Row: Feature Cards -->
+  <div class="row g-4 text-center">
+    <div class="col-md-4">
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h6 class="fw-bold fs-3">Pay your premium</h6>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card">
+        <div class="feature-icon">💊</div>
+        <h6 class="fw-bold fs-3">Refill a prescription</h6>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h6 class="fw-bold fs-3">Find a doctor</h6>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Row: App Promo -->
+  <div class="row my-5 align-items-center bg-light rounded shadow">
+    <div class="col-lg-6 float-end">
+
+      <div class="app-card ">
+        <h5 class="fw-bold text-secondary">Take your Humana essentials wherever you go with the MyHumana app</h5>
+        <div class="app-buttons mt-3">
+          <img src="images/google-play-badge.png" alt="App Store">
+          <img src="images/app-store-badge.png" alt="Google Play">
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6 text-center mt-4 mt-lg-0">
+            <img src="images/myH-app@2x.png" class="img-fluid" alt="App Mockup" style="height: 50%;width:100%;">
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <p class="mb-1">© Humana 2025</p>
+        <div class="mb-2 text-dark">
+          <a href="#" class="text-dark">Legal</a>
+          <a href="#" class="text-dark">Privacy Practices</a>
+          <a href="#" class="text-dark">Privacy Policy</a>
+          <a href="#" class="text-dark">Your Privacy Choices</a>
+          <a href="#" class="text-dark">Site Map</a>
+          <a href="#" class="text-dark">Disclaimers & Licensure</a>
+          <a href="#" class="text-dark">Fraud, Waste & Abuse</a>
+          <a href="#" class="text-dark">Accessibility</a>
+          <a href="#" class="text-dark">System Requirements</a>
+        </div>
+        <p class="text-muted small text-dark">Y0040_GNHKY4YEN_C</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+  <!-- Chat Button -->
+  <a href="#" class="chat-btn">💬 Let's Chat</a>
+
+  <!-- Feedback Button -->
+  <a href="#" class="feedback-btn">Feedback</a>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Humana Modal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .card-custom {
+      border: 1px solid #ddd;
+      padding: 1rem;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+    .card-custom:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    .card-arrow {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: #4d7c0f;
+      border-radius: 50%;
+      padding: 0.4rem 0.6rem;
+      color: white;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .card-arrow:hover {
+      background: #3a5e0a;
+    }
+    .card-logo {
+      max-width: 150px;
+      height: auto;
+      margin-bottom: 1rem;
+    }
+    .nav-links a {
+      color: #007c89;
+      font-weight: 600;
+      margin-right: 1rem;
+      text-decoration: none;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container text-center mt-5">
+  <!-- Button trigger modal -->
+  <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#humanaModal">
+    Open Humana Modal
+  </button>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="humanaModal" tabindex="-1" aria-labelledby="humanaModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content p-4">
+      
+      <!-- Header -->
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="humanaModalLabel">Other Humana Sites:</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="px-3 pb-3 nav-links">
+        <a href="#">For Providers</a>
+        <a href="#">For Employers</a>
+        <a href="#">For Group Medicare</a>
+        <a href="#">For Agents & Brokers</a>
+        <a href="#">For Investors</a>
+      </div>
+
+      <!-- Cards -->
+      <div class="modal-body">
+        <div class="row g-4">
+          
+          <!-- Card 1 -->
+          <div class="col-lg-4 col-md-6 col-12">
+            <div class="card-custom h-100">
+              <img src="https://via.placeholder.com/150x60?text=MyHumana" alt="MyHumana" class="card-logo">
+              <p>View plan info and stay up-to-date on MyHumana.</p>
+              <a href="#" class="card-arrow">→</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-lg-4 col-md-6 col-12">
+            <div class="card-custom h-100">
+              <img src="https://via.placeholder.com/150x60?text=Go365" alt="Go365" class="card-logo">
+              <p>Complete activities. Earn Points. Reward yourself.</p>
+              <a href="#" class="card-arrow">→</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-lg-4 col-md-6 col-12">
+            <div class="card-custom h-100">
+              <img src="https://via.placeholder.com/150x60?text=CenterWell" alt="CenterWell" class="card-logo">
+              <p>Order, refill and track prescriptions online or with the app.</p>
+              <a href="#" class="card-arrow">→</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
